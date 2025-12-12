@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Control Servo ESP32 - 6 canales</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Pequeño estilo por si no subes style.css todavía */
+    body { text-align:center; font-family:Arial,Helvetica,sans-serif; background:#111; color:#fff; padding:16px; }
+    h2 { margin:8px 0 12px; }
+    .mode-container { margin-bottom:10px; font-size:16px; }
+    #sliders-container { width:90%; margin:8px auto; display:grid; gap:10px; }
+    .angle-box { display:inline-block; padding:6px; border:1px solid #fff; border-radius:6px; margin:4px; }
+    input[type=range] { width:100%; }
+    button { margin:4px; padding:8px 12px; border-radius:6px; border:0; cursor:pointer; background:#2196F3; color:#fff; }
+    button:active{ transform:translateY(1px); }
+    #steps-container { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+    .disabled { opacity:0.4; pointer-events:none; }
+  </style>
+</head>
+<body>
+  <h2>Control de 6 Servos</h2>
+
+  <div class="mode-container">
+    <label style="margin-right:12px;"><input type="radio" name="mode" value="web" checked> Control Web</label>
+    <label><input type="radio" name="mode" value="pot"> Control Potenciómetro</label>
+  </div>
+
+  <div id="angles-box"></div>
+
+  <div id="sliders-container"></div>
+
+  <div id="controls" style="margin-top:12px;">
+    <button id="btnSave">Guardar</button>
+    <button id="btnClear">Clear</button>
+    <button id="btnRun">Rutina</button>
+  </div>
+
+  <div id="steps-container">
+    <!-- Botones Paso 1, Paso 2, ... se renderizan desde JS -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
